@@ -1,0 +1,13 @@
+# Codex 配置示例（~/.codex/config.toml）
+# Skills 由 ./scripts/install.sh 自动软链接到 ~/.codex/skills/。
+# CLI 入口（adf / adf-kb / adf-mcp）也会软链接到 ~/.local/bin/，确保 ~/.local/bin 在 PATH 中。
+
+# 启用 adf-mcp（暴露 zentao_*、kb_*、match_*、ws_*、run_* 只读工具与带 confirm 参数的写工具）：
+[mcp_servers.adf]
+command = "adf-mcp"
+args = []
+
+# 若 Codex 未继承 ~/.local/bin 的 PATH，请改为绝对路径，例如：
+# [mcp_servers.adf]
+# command = "/path/to/auto-dev-fe/node_modules/.bin/adf-mcp"
+# args = []

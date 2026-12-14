@@ -1,0 +1,33 @@
+{
+  "id": 9001,
+  "product": 12,
+  "project": 34,
+  "module": 56,
+  "moduleTitle": "数据采集",
+  "title": "进入数据采集页默认 tab 不正确",
+  "severity": 3,
+  "pri": 2,
+  "type": "codeerror",
+  "status": "active",
+  "statusName": "激活",
+  "confirmed": 0,
+  "activatedCount": 0,
+  "assignedTo": {
+    "id": 10,
+    "account": "dev.user",
+    "realname": "研发测试员"
+  },
+  "openedBy": "qa.user",
+  "openedDate": "2026-12-11T09:00:00Z",
+  "resolvedBy": null,
+  "steps": "<p>打开数据采集页查看默认标签</p><p><img src=\"/file-read-1001.png\" alt=\"screenshot\" /></p><p>参考原型：https://example.test/design/123</p>",
+  "files": {
+    "2002": {
+      "id": 2002,
+      "title": "extra-note.png",
+      "extension": "png",
+      "size": 128,
+      "webPath": "/file-read-2002.png"
+    }
+  }
+}

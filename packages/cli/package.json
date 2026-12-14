@@ -1,0 +1,23 @@
+{
+  "name": "@adf/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "adf": "./dist/adf.js",
+    "adf-kb": "./dist/adf-kb.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@adf/config": "workspace:*",
+    "@adf/connectors": "workspace:*",
+    "@adf/core": "workspace:*",
+    "@adf/kb": "workspace:*",
+    "@adf/match": "workspace:*",
+    "@adf/ws": "workspace:*",
+    "commander": "^13.1.0",
+    "zod": "^3.24.2"
+  }
+}

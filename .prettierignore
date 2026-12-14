@@ -1,0 +1,7 @@
+dist/
+node_modules/
+coverage/
+pnpm-lock.yaml
+tests/fixtures/
+docs/DESIGN.md
+docs/link-integrations.md

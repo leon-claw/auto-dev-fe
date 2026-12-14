@@ -1,0 +1,11 @@
+{
+  "name": "auto-dev-fe",
+  "displayName": "Auto Dev FE (adf)",
+  "version": "0.1.0",
+  "description": "多仓库前端自动化开发工具集：打通禅道、蓝湖、企业微信文档与本地前端代码知识库（页面地图、文案检索、API 与可选 Swagger 契约）。",
+  "suggestedPrompts": [
+    "用 adf 列出指派给我的所有 active 禅道 Bug",
+    "用 adf kb search 定位某个业务页面与关联接口",
+    "用 kb-maintain 刷新工作区代码知识索引并检查覆盖率"
+  ]
+}

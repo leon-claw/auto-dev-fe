@@ -1,0 +1,67 @@
+export {
+  DEFAULT_MATCH_WEIGHTS,
+  type LanhuRepoMap,
+  LanhuRepoMapSchema,
+  type MatchEvidenceItem,
+  MatchEvidenceItemSchema,
+  type MatchFileCandidate,
+  type MatchPageCandidate,
+  type MatchRecord,
+  MatchRecordSchema,
+  type MatchRepoCandidate,
+  type MatchResult,
+  type MatchWeights,
+  MatchWeightsSchema,
+  type ModulePrior,
+  ModulePriorSchema,
+  type VisualEvidence,
+  VisualEvidenceSchema,
+} from "./schemas.js";
+export {
+  type ConfirmMatchResult,
+  getMemoryPaths,
+  loadLanhuRepoMap,
+  loadMatchRecords,
+  loadModulePrior,
+  rebuildModulePrior,
+  saveConfirmedMatch,
+} from "./memory.js";
+export {
+  confirmZentaoBugMatch,
+  loadVisualEvidenceFile,
+  matchBugEvidence,
+  type MatchInput,
+  matchZentaoBug,
+} from "./matcher.js";
+export {
+  type AuthorMappingEntry,
+  AuthorMappingEntrySchema,
+  type AuthorsMapFile,
+  AuthorsMapFileSchema,
+  type EvalCandidateBug,
+  EvalCandidateBugSchema,
+  type EvalCandidateCommit,
+  EvalCandidateCommitSchema,
+  type EvalCaseResult,
+  EvalCaseResultSchema,
+  type EvalGoldRecord,
+  EvalGoldRecordSchema,
+  type EvalMatchReport,
+  EvalMatchReportSchema,
+  type EvalMetricSummary,
+  EvalMetricSummarySchema,
+} from "./eval/schemas.js";
+export {
+  buildEvalCandidates,
+  type BuildEvalOptions,
+  type BuildEvalResult,
+  type GitCommitRecord,
+  scanRepoCommits,
+} from "./eval/build.js";
+export {
+  type EvalComparison,
+  evaluateGoldMatch,
+  type EvalMatchOptions,
+  type EvalMatchResult,
+  loadGoldRecords,
+} from "./eval/match.js";

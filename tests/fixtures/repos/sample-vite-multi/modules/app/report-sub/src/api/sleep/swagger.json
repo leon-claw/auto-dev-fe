@@ -1,0 +1,51 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "示例睡眠后台文档",
+    "version": "1.0"
+  },
+  "basePath": "",
+  "paths": {
+    "/data/v1/agency-user/get-sleep-report-list": {
+      "get": {
+        "tags": ["睡眠报告-用户端"],
+        "summary": "获取用户睡眠报告分页列表",
+        "description": "按日期和模式查询睡眠分期与特征波报告",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "type": "string",
+            "description": "评估模式多选，逗号分隔"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/SleepListResp"
+            }
+          }
+        }
+      }
+    },
+    "/data/v1/agency-admin/purge-all-records": {
+      "post": {
+        "tags": ["睡眠报告-管理端"],
+        "summary": "管理端批量清空全部测试记录",
+        "description": "仅供未接入的管理员后台使用",
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "SleepListResp": {
+      "type": "object",
+      "properties": {
+        "totalCount": { "type": "integer", "description": "总条数" }
+      }
+    }
+  }
+}
