@@ -5,3 +5,5 @@ pnpm-lock.yaml
 tests/fixtures/
 docs/DESIGN.md
 docs/link-integrations.md
+website/.vitepress/cache/
+website/.vitepress/dist/

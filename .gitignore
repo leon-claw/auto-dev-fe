@@ -13,3 +13,7 @@ coverage/
 docs/DESIGN.md
 docs/PROGRESS.md
 docs/link-integrations.md
+
+# VitePress build artifacts
+website/.vitepress/cache/
+website/.vitepress/dist/

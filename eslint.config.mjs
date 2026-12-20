@@ -34,6 +34,8 @@ export default tseslint.config(
       "**/coverage/**",
       "tests/fixtures/**",
       "adapters/**",
+      "website/.vitepress/cache/**",
+      "website/.vitepress/dist/**",
     ],
   },
   js.configs.recommended,

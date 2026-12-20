@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="adf-grad-1" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="55%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+    <linearGradient id="adf-grad-2" x1="28" y1="28" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#adf-grad-1)" />
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="#0f172a" fill-opacity="0.18" />
+  <path
+    d="M40 88L58.5 38H70L88 88H77.4L73.5 76.2H54.6L50.6 88H40ZM57.4 67.6H70.7L64.1 47.6L57.4 67.6Z"
+    fill="#ffffff"
+  />
+  <circle cx="92" cy="36" r="8" fill="url(#adf-grad-2)" stroke="#ffffff" stroke-width="2.5" />
+</svg>
