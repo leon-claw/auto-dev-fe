@@ -1,4 +1,5 @@
 import { Command } from "commander";
+import { registerCaseCommands } from "./commands/case.js";
 import { registerDoctorCommand } from "./commands/doctor.js";
 import { registerEvalCommands } from "./commands/eval.js";
 import { registerKbCommands } from "./commands/kb.js";
@@ -27,6 +28,7 @@ registerUiCommands(program);
 registerRunCommands(program);
 registerMatchCommands(program);
 registerEvalCommands(program);
+registerCaseCommands(program);
 registerKbCommands(program);
 
 await parseAndRun(program);

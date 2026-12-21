@@ -30,6 +30,8 @@ export interface AdfPaths {
   runsDir: string;
   worktreesDir: string;
   evalDir: string;
+  casesDir: string;
+  caseRunsDir: string;
   overviewFile: string;
   cacheDir: string;
   zentaoTokenCacheFile: string;
@@ -43,6 +45,7 @@ export function buildAdfPaths(params: {
   configFile: string;
   workspaceRoot: string;
   dataDir: string;
+  casesDir?: string;
   cacheDir?: string;
   browserDir?: string;
   homeDir?: string;
@@ -51,6 +54,7 @@ export function buildAdfPaths(params: {
   const configFile = expandHome(params.configFile, homeDir);
   const workspaceRoot = expandHome(params.workspaceRoot, homeDir);
   const dataDir = expandHome(params.dataDir, homeDir);
+  const casesDir = expandHome(params.casesDir ?? path.join(dataDir, "cases"), homeDir);
   const cacheDir = expandHome(params.cacheDir ?? DEFAULT_CACHE_DIR, homeDir);
   const browserDir = expandHome(params.browserDir ?? DEFAULT_BROWSER_DIR, homeDir);
   const indexDir = path.join(dataDir, "index");
@@ -67,6 +71,8 @@ export function buildAdfPaths(params: {
     runsDir: path.join(dataDir, "runs"),
     worktreesDir: path.join(dataDir, "worktrees"),
     evalDir: path.join(dataDir, "eval"),
+    casesDir,
+    caseRunsDir: path.join(dataDir, "case-runs"),
     overviewFile: path.join(workspaceRoot, "AGENTS.md"),
     cacheDir,
     zentaoTokenCacheFile: path.join(cacheDir, "zentao-token.json"),

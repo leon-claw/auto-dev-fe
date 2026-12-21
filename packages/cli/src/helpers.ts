@@ -37,11 +37,18 @@ export async function runCommandAction<T>(
   cmd: Command,
   handler: () => Promise<T>,
   toMarkdown: (data: T) => string,
+  getExitCode?: (data: T) => number,
 ): Promise<void> {
   const globals = getGlobalOptions(cmd);
   try {
     const data = await handler();
     printResult(data, toMarkdown, { md: globals.md });
+    if (getExitCode) {
+      const code = getExitCode(data);
+      if (code !== 0) {
+        process.exitCode = code;
+      }
+    }
   } catch (err) {
     const exitCode = printError(err, { md: globals.md });
     process.exitCode = exitCode;

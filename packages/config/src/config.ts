@@ -20,6 +20,7 @@ export const AdfConfigFileSchema = z
   .object({
     workspaceRoot: z.string().min(1).optional(),
     dataDir: z.string().min(1).optional(),
+    casesDir: z.string().min(1).optional(),
     cacheDir: z.string().min(1).optional(),
     browserDir: z.string().min(1).optional(),
     credentials: z
@@ -123,6 +124,10 @@ export function loadConfig(options: LoadConfigOptions = {}): ResolvedAdfConfig {
     env.ADF_DATA_DIR ?? parsed.dataDir ?? path.join(workspaceRoot, ".adf"),
     homeDir,
   );
+  const casesDir = expandHome(
+    env.ADF_CASES_DIR ?? parsed.casesDir ?? path.join(dataDir, "cases"),
+    homeDir,
+  );
   const cacheDir = expandHome(
     env.ADF_CACHE_DIR ?? parsed.cacheDir ?? DEFAULT_CACHE_DIR,
     homeDir,
@@ -145,6 +150,7 @@ export function loadConfig(options: LoadConfigOptions = {}): ResolvedAdfConfig {
     configFile,
     workspaceRoot,
     dataDir,
+    casesDir,
     cacheDir,
     browserDir,
     homeDir,

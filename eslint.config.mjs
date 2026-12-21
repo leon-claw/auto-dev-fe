@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
 import tseslint from "typescript-eslint";
 
-const ALL_PACKAGES = ["config", "core", "connectors", "kb", "ws", "match", "cli", "mcp"];
+const ALL_PACKAGES = ["config", "core", "connectors", "kb", "ws", "match", "bench", "cli", "mcp"];
 
 function boundaryRule(pkgName, allowedInternal) {
   const forbidden = ALL_PACKAGES.filter((p) => p !== pkgName && !allowedInternal.includes(p));
@@ -60,7 +60,8 @@ export default tseslint.config(
   boundaryRule("kb", ["config", "core"]),
   boundaryRule("ws", ["config", "core"]),
   boundaryRule("match", ["config", "core", "connectors", "kb", "ws"]),
-  boundaryRule("cli", ["config", "core", "connectors", "kb", "ws", "match"]),
+  boundaryRule("bench", ["config", "core"]),
+  boundaryRule("cli", ["config", "core", "connectors", "kb", "ws", "match", "bench"]),
   boundaryRule("mcp", ["config", "core", "connectors", "kb", "ws", "match"]),
   {
     files: ["packages/cli/src/adf-kb.ts", "packages/cli/src/commands/kb.ts"],
@@ -71,8 +72,8 @@ export default tseslint.config(
         {
           patterns: [
             {
-              regex: "^@adf/(connectors|ws|match|mcp)(?:/.*)?$",
-              message: "adf-kb must remain lightweight and must not import connectors/ws/match/mcp.",
+              regex: "^@adf/(connectors|ws|match|bench|mcp)(?:/.*)?$",
+              message: "adf-kb must remain lightweight and must not import connectors/ws/match/bench/mcp.",
             },
           ],
         },

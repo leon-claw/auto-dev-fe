@@ -55,8 +55,26 @@ importers:
         specifier: ^3.0.9
         version: 3.2.7(@types/node@22.20.8)(tsx@4.23.16)(yaml@2.9.1)
 
+  packages/bench:
+    dependencies:
+      '@adf/config':
+        specifier: workspace:*
+        version: link:../config
+      '@adf/core':
+        specifier: workspace:*
+        version: link:../core
+      yaml:
+        specifier: ^2.7.0
+        version: 2.9.1
+      zod:
+        specifier: ^3.24.2
+        version: 3.25.76
+
   packages/cli:
     dependencies:
+      '@adf/bench':
+        specifier: workspace:*
+        version: link:../bench
       '@adf/config':
         specifier: workspace:*
         version: link:../config
