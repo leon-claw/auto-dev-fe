@@ -3,6 +3,7 @@ import { withMermaid } from "vitepress-plugin-mermaid";
 
 export default withMermaid(
   defineConfig({
+    base: process.env.VITEPRESS_BASE || "/",
     lang: "zh-CN",
     title: "auto-dev-fe",
     description: "多 Agent 通用的前端自动化开发 CLI、MCP Server 与 Skills 套件",
