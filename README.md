@@ -33,48 +33,66 @@ ADF 支持接入禅道、蓝湖和企业微信文档，为 Agent 提供工单、
 
 <!-- #endregion product-intro -->
 
-## 产品介绍视频
+## 使用方法
 
-[![auto-dev-fe 产品介绍视频封面](./website/public/media/auto-dev-fe-intro.png)](https://media.githubusercontent.com/media/leon-claw/auto-dev-fe/main/website/public/media/auto-dev-fe-intro.mp4)
+> 说明：目前工具暂未写入系统环境变量，以下命令均需在 `auto-dev-fe` 项目目录下执行，并可配合任意主流 AI 编程助手使用。
 
-[观看或下载产品介绍视频](https://media.githubusercontent.com/media/leon-claw/auto-dev-fe/main/website/public/media/auto-dev-fe-intro.mp4) · 2 分 05 秒 · 1080P · 中文字幕与轻快背景音乐，无旁白。
+### 方式一：复制提示词，让 Agent 自动部署（推荐）
 
-视频通过 Git LFS 管理。需要在本地查看视频或构建包含视频的文档站时，安装 Git LFS 并拉取媒体文件。
+克隆本仓库后，在当前项目目录下打开你常用的 AI 编程助手，直接复制下面这段话发给它即可（缺少的信息 Agent 会主动向你提问并一步步引导）：
 
-```bash
-git lfs install
-git lfs pull --include="website/public/media/*.mp4"
+```text
+请帮我在当前仓库（auto-dev-fe）中完成自动安装、配置和项目记忆初始化。凡是需要我提供的信息，请主动向我提问，不要猜测。
+
+请按以下步骤引导我完成：
+1. 检查环境与安装构建：先检查 Node.js（>= 22）、pnpm（>= 10）和 Git 是否就绪；在当前目录执行 `pnpm install` 和 `pnpm build`（暂不写入系统环境变量，后续统一在当前目录用 `pnpm adf ...` 运行）。
+2. 询问并配置业务项目目录（必填）：向我提问存放业务项目的上层父目录路径，并提醒我这里要填“多个业务项目共同所在的父目录”（一级子目录中需包含 `.git` 仓库；若我填成了单个仓库目录请提醒我）。拿到路径后写入 `~/.config/adf/config.yaml` 的 `workspaceRoot`（保留已有其他合法配置）。
+3. 询问是否接入外部系统（可选）：主动询问我是否需要接入禅道、蓝湖或企业微信文档，并说明这些均为可选项，暂不接入也不影响项目记忆与代码检索。如果我选择接入任意一项，请参考本仓库 `website/guide/configuration.md` 和 `website/guide/doctor.md`，一步步指导我如何获取对应信息（如禅道地址与账号、蓝湖 Cookie、本地依赖工具等）并完成本地配置；凭证只保存在用户本地凭证文件或环境变量中，严禁写入任何代码仓库。接入后运行 `pnpm adf doctor --md` 检查连通性。
+4. 扫描项目并初始化记忆：依次运行 `pnpm adf ws repos --refresh --md`、`pnpm adf kb build --md`、`pnpm adf kb stats --md` 建立代码索引；然后阅读本仓库的 `skills/kb-maintain/SKILL.md` 和 `skills/adf/SKILL.md`，按首次构建流程生成 L0 项目总览和各仓库的 L1 项目手册（不改动任何业务仓库源码，不修改 `AGENTS.md` 标记区间外的原有内容，不执行 git commit）。
+5. 汇总结果：告诉我已完成的配置项、各仓库索引统计和生成的记忆文件路径，并列出需要我核对或补充的内容（如业务定位、别名、域名等）。
 ```
 
-## 环境要求
+### 方式二：手动分步操作
 
-- Node.js >= 22
-- pnpm >= 10
-- macOS / Linux（不要使用需要 `/usr/local` 写权限的全局安装，直接使用本仓库 `node_modules/.bin`）
+#### 1. 安装
 
-## 安装与构建
+确保本机已安装 Node.js（>= 22）、pnpm（>= 10）和 Git，在项目根目录执行：
 
 ```bash
 pnpm install
 pnpm build
-pnpm test
-pnpm lint
 ```
 
-构建完成后可通过本仓库的二进制入口运行：
+#### 2. 指定项目目录
+
+新建或编辑 `~/.config/adf/config.yaml`，填上存放业务项目的**上层目录**：
+
+```yaml
+workspaceRoot: /path/to/your-projects
+```
+
+> 注意：这里填的是**多个业务项目共同所在的父目录**（不是单个项目目录），ADF 会自动识别里面包含 `.git` 的仓库。生成的索引和记忆统一保存在该目录下的 `.adf` 文件夹里，不会改动你的业务代码。
+
+#### 3. 扫描项目，自动形成记忆
+
+先运行扫描命令，自动识别各个业务项目并生成代码索引（页面、文案、接口等）：
 
 ```bash
-./node_modules/.bin/adf --help
-./node_modules/.bin/adf-kb --help
-./node_modules/.bin/adf-mcp
+pnpm adf ws repos --refresh --md
+pnpm adf kb build --md
 ```
 
-开发模式也可通过 `tsx` 直接运行：
+扫描完成后，在当前项目目录下打开你的 AI 编程助手，直接对它说：
+
+> 请阅读 `skills/kb-maintain/SKILL.md`，帮我初始化工作区的代码知识库
+
+AI 助手会结合扫描结果，为你生成**项目总览**和各仓库的**项目手册**，确认后就会沉淀为长期记忆。之后业务代码有更新时，运行一次增量刷新即可：
 
 ```bash
-pnpm adf --help
-pnpm adf-kb --help
+pnpm adf kb refresh --md
 ```
+
+> 如后续希望在其他项目目录里直接调用，可按需运行 `./scripts/install.sh` 挂载全局命令与 Skills（macOS / Linux），或接入 MCP（详见文档站）。
 
 ## 包结构
 
